@@ -22,4 +22,9 @@ Notes:
   GPL code is compiled into the shipped binaries. This is a modification of
   libzvbi in the sense of LGPL section 2; the modification is published in
   `build.sh` (`patch_zvbi`).
-- No other patches are applied to any upstream source.
+- `build.sh` 还对 FFmpeg 应用四项公开补丁：修复
+  `yadif_videotoolbox` 的 Metal 对象释放、在 PGS Epoch Continue 保留解码状态、在 visionOS
+  跳过不可用的 OpenGL ES buffer 属性，以及将 Matroska `TrackTimestampScale != 1` 收敛为警告。
+  具体变换和失配时的 fail-closed 检查分别位于 `patch_ffmpeg`、`patch_ffmpeg_pgssub`、
+  `patch_ffmpeg_visionos` 与 `patch_ffmpeg_matroska_tts`。
+- dav1d 与 zimg 未应用源码补丁。
