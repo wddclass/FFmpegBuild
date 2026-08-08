@@ -746,12 +746,12 @@ EOF
     # CFBundleShortVersionString or MinimumOSVersion (ITMS-90057,
     # ITMS-90360), and ALSO rejects when an embedded framework's
     # MinimumOSVersion is *lower* than the host app's deployment
-    # target (ITMS-90208). We pick floors that match the apps that
-    # actually consume this build (JellySeeTV is tvOS 26+).
+    # target (ITMS-90208). 当前 fork 的 iOS 消费方 EmbyHub 为 17+；
+    # JellySeeTV 的 tvOS 下限仍为 26+。
     local MIN_OS SUPPORTED_PLATFORM
     case "${PLATFORM}" in
-        ios)         MIN_OS="26.0"; SUPPORTED_PLATFORM="iPhoneOS" ;;
-        isimulator)  MIN_OS="26.0"; SUPPORTED_PLATFORM="iPhoneSimulator" ;;
+        ios)         MIN_OS="17.0"; SUPPORTED_PLATFORM="iPhoneOS" ;;
+        isimulator)  MIN_OS="17.0"; SUPPORTED_PLATFORM="iPhoneSimulator" ;;
         tvos)        MIN_OS="26.0"; SUPPORTED_PLATFORM="AppleTVOS" ;;
         tvsimulator) MIN_OS="26.0"; SUPPORTED_PLATFORM="AppleTVSimulator" ;;
         xros)        MIN_OS="1.0";  SUPPORTED_PLATFORM="XROS" ;;
@@ -880,9 +880,9 @@ fetch_zvbi
 patch_zvbi
 
 # Build dav1d for all platforms first
-build_dav1d_one ios-arm64          iphoneos         arm64  arm64-apple-ios16.0                    16.0
-build_dav1d_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios16.0-simulator          16.0
-build_dav1d_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios16.0-simulator         16.0
+build_dav1d_one ios-arm64          iphoneos         arm64  arm64-apple-ios17.0                    17.0
+build_dav1d_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios17.0-simulator          17.0
+build_dav1d_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios17.0-simulator         17.0
 build_dav1d_one tvos-arm64         appletvos        arm64  arm64-apple-tvos16.0                   16.0
 build_dav1d_one tvsimulator-arm64  appletvsimulator arm64  arm64-apple-tvos16.0-simulator         16.0
 build_dav1d_one tvsimulator-x86_64 appletvsimulator x86_64 x86_64-apple-tvos16.0-simulator        16.0
@@ -892,9 +892,9 @@ build_dav1d_one macos-arm64        macosx           arm64  arm64-apple-macos14.0
 build_dav1d_one macos-x86_64       macosx           x86_64 x86_64-apple-macos14.0                 14.0
 
 # Build zimg for all platforms (FFmpeg's configure must find it)
-build_zimg_one ios-arm64          iphoneos         arm64  arm64-apple-ios16.0                    16.0
-build_zimg_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios16.0-simulator          16.0
-build_zimg_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios16.0-simulator         16.0
+build_zimg_one ios-arm64          iphoneos         arm64  arm64-apple-ios17.0                    17.0
+build_zimg_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios17.0-simulator          17.0
+build_zimg_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios17.0-simulator         17.0
 build_zimg_one tvos-arm64         appletvos        arm64  arm64-apple-tvos16.0                   16.0
 build_zimg_one tvsimulator-arm64  appletvsimulator arm64  arm64-apple-tvos16.0-simulator         16.0
 build_zimg_one tvsimulator-x86_64 appletvsimulator x86_64 x86_64-apple-tvos16.0-simulator        16.0
@@ -904,9 +904,9 @@ build_zimg_one macos-arm64        macosx           arm64  arm64-apple-macos14.0 
 build_zimg_one macos-x86_64       macosx           x86_64 x86_64-apple-macos14.0                 14.0
 
 # Build libzvbi for all platforms (FFmpeg's configure must find it for the teletext decoder)
-build_zvbi_one ios-arm64          iphoneos         arm64  arm64-apple-ios16.0                    16.0
-build_zvbi_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios16.0-simulator          16.0
-build_zvbi_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios16.0-simulator         16.0
+build_zvbi_one ios-arm64          iphoneos         arm64  arm64-apple-ios17.0                    17.0
+build_zvbi_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios17.0-simulator          17.0
+build_zvbi_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios17.0-simulator         17.0
 build_zvbi_one tvos-arm64         appletvos        arm64  arm64-apple-tvos16.0                   16.0
 build_zvbi_one tvsimulator-arm64  appletvsimulator arm64  arm64-apple-tvos16.0-simulator         16.0
 build_zvbi_one tvsimulator-x86_64 appletvsimulator x86_64 x86_64-apple-tvos16.0-simulator        16.0
@@ -916,9 +916,9 @@ build_zvbi_one macos-arm64        macosx           arm64  arm64-apple-macos14.0 
 build_zvbi_one macos-x86_64       macosx           x86_64 x86_64-apple-macos14.0                 14.0
 
 # Build FFmpeg (links against dav1d)
-build_one ios-arm64          iphoneos         arm64  arm64-apple-ios16.0                    16.0
-build_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios16.0-simulator          16.0
-build_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios16.0-simulator         16.0
+build_one ios-arm64          iphoneos         arm64  arm64-apple-ios17.0                    17.0
+build_one isimulator-arm64   iphonesimulator  arm64  arm64-apple-ios17.0-simulator          17.0
+build_one isimulator-x86_64  iphonesimulator  x86_64 x86_64-apple-ios17.0-simulator         17.0
 build_one tvos-arm64         appletvos        arm64  arm64-apple-tvos16.0                   16.0
 build_one tvsimulator-arm64  appletvsimulator arm64  arm64-apple-tvos16.0-simulator         16.0
 build_one tvsimulator-x86_64 appletvsimulator x86_64 x86_64-apple-tvos16.0-simulator        16.0

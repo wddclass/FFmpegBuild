@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "FFmpegBuild",
     platforms: [
-        .iOS(.v16),
+        .iOS(.v17),
         .tvOS(.v16),
         .macOS(.v14),
         .visionOS(.v1),
