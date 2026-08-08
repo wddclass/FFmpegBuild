@@ -590,11 +590,13 @@ build_one() {
     # metallib is embedded into libavfilter and loaded at runtime with
     # newLibraryWithData:, so it must target the slice's SDK/OS. configure's
     # default (xcrun -sdk macosx metal) yields a macOS metallib that fails to
-    # load on iOS/tvOS. AIR is arch-independent; air64 covers arm64 + x86_64.
+    # load on iOS/tvOS. Xcode 26 还可能把 macOS 的默认 metal 解析到缺少组件的
+    # 占位工具，因此显式选择已下载的 Metal toolchain。AIR 与 CPU 架构无关；
+    # air64 同时覆盖 arm64 与 x86_64。
     local AIR_TARGET="${TARGET/${ARCH}/air64}"
     local METAL_FLAGS=(
-        --metalcc="xcrun -sdk ${SDK} metal -target ${AIR_TARGET}"
-        --metallib="xcrun -sdk ${SDK} metallib"
+        --metalcc="xcrun --toolchain Metal -sdk ${SDK} metal -target ${AIR_TARGET}"
+        --metallib="xcrun --toolchain Metal -sdk ${SDK} metallib"
     )
 
     local WORK_DIR="${BUILD_DIR}/work/${KEY}"
