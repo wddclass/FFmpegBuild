@@ -846,7 +846,8 @@ make_xcframeworks() {
 
 if [[ "${MODE}" == "clean" ]]; then
     echo "Cleaning..."
-    rm -rf "${BUILD_DIR}" "${OUTPUT_DIR}/"*.xcframework
+    # `(N)` 让空匹配展开为空列表，确保连续 clean 也保持幂等。
+    rm -rf "${BUILD_DIR}" "${OUTPUT_DIR}/"*.xcframework(N)
     echo "✓ Clean"
     exit 0
 fi
