@@ -1,0 +1,97 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "FFmpegBuild-2.4.0-embyhub.1",
+  "documentNamespace": "https://github.com/wddclass/FFmpegBuild/releases/tag/2.4.0-embyhub.1/sbom",
+  "creationInfo": {
+    "created": "2026-08-08T10:55:41Z",
+    "creators": [
+      "Tool: EmbyHub-M1.6c2-release-workflow"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-Package-FFmpegBuild"
+  ],
+  "packages": [
+    {
+      "name": "FFmpegBuild",
+      "SPDXID": "SPDXRef-Package-FFmpegBuild",
+      "versionInfo": "2.4.0-embyhub.1",
+      "downloadLocation": "https://github.com/wddclass/FFmpegBuild/tree/2.4.0-embyhub.1",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:swift/github.com/wddclass/FFmpegBuild@2.4.0-embyhub.1"
+        }
+      ]
+    },
+    {
+      "name": "FFmpeg",
+      "SPDXID": "SPDXRef-Package-FFmpeg",
+      "versionInfo": "n8.1.2",
+      "downloadLocation": "https://github.com/FFmpeg/FFmpeg/tree/38b88335f99e76ed89ff3c93f877fdefce736c13",
+      "filesAnalyzed": false,
+      "licenseConcluded": "LGPL-2.1-or-later",
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "dav1d",
+      "SPDXID": "SPDXRef-Package-dav1d",
+      "versionInfo": "1.5.1",
+      "downloadLocation": "https://code.videolan.org/videolan/dav1d/-/tree/42b2b24fb8819f1ed3643aa9cf2a62f03868e3aa",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "zimg",
+      "SPDXID": "SPDXRef-Package-zimg",
+      "versionInfo": "release-3.0.5",
+      "downloadLocation": "https://github.com/sekrit-twc/zimg/tree/e5b0de6bebbcbc66732ed5afaafef6b2c7dfef87",
+      "filesAnalyzed": false,
+      "licenseConcluded": "WTFPL",
+      "licenseDeclared": "WTFPL",
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "name": "libzvbi",
+      "SPDXID": "SPDXRef-Package-libzvbi",
+      "versionInfo": "v0.2.44-embyhub-patched",
+      "downloadLocation": "https://github.com/zapping-vbi/zvbi/tree/5169a428d51c3ae8ff7b0897e8a687d8e05e37b5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "LGPL-2.1-or-later AND MIT",
+      "licenseDeclared": "LGPL-2.0-or-later AND MIT",
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-FFmpegBuild",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-FFmpeg"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-FFmpegBuild",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-dav1d"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-FFmpegBuild",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-zimg"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-FFmpegBuild",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-libzvbi"
+    }
+  ]
+}
